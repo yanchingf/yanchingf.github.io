@@ -12,7 +12,7 @@ const isDark = () =>
 
 document.addEventListener("DOMContentLoaded", () => {
   const button = document.getElementById("theme-toggle");
-  const label = () => (button.textContent = isDark() ? "☀︎" : "☾");
+  const label = () => (button.textContent = isDark() ? "light mode" : "dark mode");
 
   button.addEventListener("click", () => {
     root.dataset.theme = isDark() ? "light" : "dark";
