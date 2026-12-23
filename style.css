@@ -1,0 +1,45 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #141414);
+  --fg: light-dark(#161616, #eee);
+  --muted: light-dark(#777, #999);
+  --line: light-dark(#e8e8e8, #2c2c2c);
+}
+:root[data-theme="light"] { color-scheme: light }
+:root[data-theme="dark"] { color-scheme: dark }
+
+* { box-sizing:border-box; margin:0 }
+body { background:var(--bg); color:var(--fg); font:15px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif }
+a { color:inherit; text-underline-offset:3px; text-decoration-color:var(--muted) }
+a:hover { color:var(--muted) }
+
+nav { position:fixed; inset:0 auto 0 0; width:180px; padding:32px 24px; border-right:1px solid var(--line);
+      display:flex; flex-direction:column; gap:28px }
+nav a { text-decoration:none }
+nav ul { list-style:none; padding:0 }
+nav small { color:var(--muted) }
+#theme-toggle { margin-top:auto; align-self:flex-start; padding:0; border:0; background:none; color:inherit; font:inherit; cursor:pointer }
+#theme-toggle:hover { color:var(--muted) }
+
+main { margin-left:180px; padding:32px 40px; max-width:900px }
+h1 { font-size:clamp(24px,3vw,32px); line-height:1.2; font-weight:500; letter-spacing:-.02em; max-width:22ch }
+header { display:flex; justify-content:space-between; align-items:start; gap:24px; padding-bottom:28px }
+header img { width:88px; height:auto }
+header p { margin-top:12px; max-width:52ch; color:var(--muted) }
+header p a { color:var(--fg) }
+
+section { display:grid; grid-template-columns:140px 1fr; gap:16px; padding:18px 0; }
+h2 { font-size:inherit; font-weight:400; color:var(--muted) }
+.photos { display:grid; grid-template-columns:repeat(3,1fr); gap:8px }
+.photos img { width:100%; aspect-ratio:4/5; object-fit:cover; display:block }
+
+@media (max-width:640px) {
+  nav { position:static; width:auto; flex-direction:row; flex-wrap:wrap; justify-content:space-between;
+        gap:12px; padding:16px 20px; border-right:0; border-bottom:1px solid var(--line); }
+  nav ul { display:flex; gap:16px }
+  nav small { display:none }
+  #theme-toggle { margin:0 }
+  main { margin:0; padding:24px 20px }
+  section { grid-template-columns:1fr; gap:6px }
+  header img { width:64px }
+}
